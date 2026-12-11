@@ -1,7 +1,15 @@
 import { EntityCard } from "./components/EntityCard"
 import "./App.css"
+import { useEffect } from "react"
+import { api } from "./api/api"
 
 export default function App() {
+    useEffect(() => {
+        const load = async () => {
+            api.getAnime()
+        }
+        load()
+    }, [])
     return (
         <div className="layout">
             <header className="top">

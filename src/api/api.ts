@@ -10,8 +10,15 @@ const apiInstance = create({
     },
 })
 
-const getEntity = () => {
-    return 1
+const getAnime = async () => {
+    const res = await apiInstance.get("/animes", {
+        params: {
+            populate: "*"
+        }
+    })
+    
+    console.log(res.data)
+    return res.data
 }
 
-export const api = { getEntity }
+export const api = { getAnime }
