@@ -32,7 +32,7 @@ export default function App() {
         <div className="layout">
             <header className="top">
                 <h1>Мои сущности</h1>
-                <span className="pill">Количество</span>
+                <span className="pill">Количество: {parrot.length}</span>
             </header>
 
             <main>
@@ -40,10 +40,10 @@ export default function App() {
                 <p className="error">Ошибка: {error}</p>}
 
                 {isLoading &&  <p className="hint"> Загрузка...</p> }
-                {!isLoading && parrot.length===0 && <p className="hint">Добавьте сущность</p> }
+                {!isLoading && parrot.length === 0 &&  <p className="hint">Добавьте сущность</p> }
                 <div className="grid">
-                    {parrot.map(() => (
-                    <EntityCard />
+                    {parrot.map((item) => (
+                    <EntityCard key={item.id} parrot={item} />
                     ))}
                 </div>
             </main>
