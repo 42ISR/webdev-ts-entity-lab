@@ -70,3 +70,6 @@ export interface IParrot {
   publishedAt: string
   photo?: IPhoto | null
 }
+
+
+export type IParrotInput = Omit< IParrot, "id" | "documentId" | "createdAt" | "updatedAt" | "publishedAt" | "photo" >
