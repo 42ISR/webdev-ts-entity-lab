@@ -13,7 +13,6 @@ export function ParrotForm({ onSubmit, isSaving }: IParrotFormProps) {
   const [color, setColor] = useState("")
   const [canTalk, setCanTalk] = useState(false)
 
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
@@ -25,13 +24,17 @@ export function ParrotForm({ onSubmit, isSaving }: IParrotFormProps) {
       canTalk,
     }
 
-    await onSubmit(input)
+    try {
+      await onSubmit(input)
 
-    setName("")
-    setAge("1")
-    setSpecies("")
-    setColor("")
-    setCanTalk(false)
+      setName("")
+      setAge("1")
+      setSpecies("")
+      setColor("")
+      setCanTalk(false)
+    } catch {
+      return
+    }
   }
 
   return (
@@ -65,7 +68,6 @@ export function ParrotForm({ onSubmit, isSaving }: IParrotFormProps) {
         <input value={color} onChange={(event) => setColor(event.target.value)} required />
       </label>
 
-
       <label className="checkbox-label">
         <input
           type="checkbox"
@@ -74,7 +76,6 @@ export function ParrotForm({ onSubmit, isSaving }: IParrotFormProps) {
         />
         Умеет разговаривать
       </label>
-
 
       <button type="submit" disabled={isSaving}>
         {isSaving ? "Сохранение..." : "Добавить попугайчика"}

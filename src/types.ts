@@ -1,4 +1,3 @@
-
 export interface IStrapiResponse<T> {
   data: T[]
   meta: IMeta
@@ -56,7 +55,6 @@ export interface IPhoto {
   publishedAt: string
 }
 
-
 export interface IParrot {
   id: number
   documentId: string
@@ -71,5 +69,7 @@ export interface IParrot {
   photo?: IPhoto | null
 }
 
-
-export type IParrotInput = Omit< IParrot, "id" | "documentId" | "createdAt" | "updatedAt" | "publishedAt" | "photo" >
+export type IParrotInput = Omit<
+  IParrot,
+  "id" | "documentId" | "createdAt" | "updatedAt" | "publishedAt" | "photo"
+>

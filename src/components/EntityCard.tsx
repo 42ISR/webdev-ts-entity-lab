@@ -1,4 +1,3 @@
-
 import type { IParrot } from "../types"
 import { API_URL } from "../api/api"
 
@@ -17,14 +16,18 @@ export function EntityCard({ parrot, onDelete }: IProps) {
                         alt={parrot.photo.alternativeText ?? parrot.name}
                     />
                 ) : (
-                    <span>{parrot.name}</span>
+                    <span>{parrot.name.charAt(0)}</span>
                 )}
 
-                <b className="card__badge">{parrot.species}</b>
+                <b className="card__badge">{parrot.age}</b>
             </div>
 
             <div className="card__body">
                 <h3>{parrot.name}</h3>
+
+                <p className="card__meta">
+                    Вид: {parrot.species}
+                </p>
 
                 <p className="card__meta">
                     Возраст: {parrot.age}
